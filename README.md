@@ -4,4 +4,5 @@
 - [Бинарный поиск](binary_search/)
 - [Контейнеры (стек, очередь, дек)](stack_queue_deque/)
 - [Куча](heap/)
+- [Бинарные деревья поиска](binary_search_tree/)
 - [Курсовая работа](coursework/)
