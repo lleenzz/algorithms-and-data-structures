@@ -41,11 +41,11 @@ elif start == end:
 else:
     print(distance[end])
 
-    path = []
-    v = end
+    route = []
+    current = end
 
-    while v != -1:
-        path.append(v + 1)
-        v = parent[v]
+    while current != -1:
+        route.append(current + 1)
+        current = parent[current]
 
-    print(*path[::-1])
+    print(*route[::-1])

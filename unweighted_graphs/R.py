@@ -1,21 +1,18 @@
-from collections import deque
+import sys
+
+sys.setrecursionlimit(20000)
 
 
-def bfs(x, y):
-    queue = deque([(x, y)])
+def dfs(x, y):
     visited[x][y] = True
 
-    while queue:
-        x, y = queue.popleft()
+    for dx, dy in moves:
+        nx = x + dx
+        ny = y + dy
 
-        for dx, dy in moves:
-            nx = x + dx
-            ny = y + dy
-
-            if 0 <= nx < n and 0 <= ny < m:
-                if a[nx][ny] == '#' and not visited[nx][ny]:
-                    visited[nx][ny] = True
-                    queue.append((nx, ny))
+        if 0 <= nx < n and 0 <= ny < m:
+            if a[nx][ny] == '#' and not visited[nx][ny]:
+                dfs(nx, ny)
 
 
 n, m = map(int, input().split())
@@ -31,7 +28,7 @@ count = 0
 for i in range(n):
     for j in range(m):
         if a[i][j] == '#' and not visited[i][j]:
-            bfs(i, j)
+            dfs(i, j)
             count += 1
 
 print(count)

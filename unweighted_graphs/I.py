@@ -40,15 +40,15 @@ bfs(x1, y1)
 
 print(distance[x2][y2])
 
-path = []
-v = (x2, y2)
+route = []
+current = (x2, y2)
 
-while v != -1:
-    path.append(v)
-    x, y = v
-    v = parent[x][y]
+while current != -1:
+    route.append(current)
+    x, y = current
+    current = parent[x][y]
 
-path.reverse()
+route.reverse()
 
-for x, y in path:
+for x, y in route:
     print(x, y)
