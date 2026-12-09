@@ -1,0 +1,218 @@
+.app-layout {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 3fr)
+    minmax(0, 1fr);
+  overflow: hidden;
+  background-color: var(--TBlack);
+}
+
+.app-main {
+  min-width: 0;
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 24px;
+  gap: 12px;
+  background-color: var(--TBlack);
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.app-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--TWhite);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.app-title {
+  text-align: center;
+}
+.app-subtitle {
+  margin: 0;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.app-stats__values {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.app-visualizer {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.best-route-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: flex-end;
+  flex: 0 0 auto;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 6px;
+  color: var(--TWhite);
+  background: var(--TDarkGray);
+  cursor: pointer;
+}
+
+.best-route-button svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.best-route-button:hover {
+  color: var(--TBlue);
+  border-color: var(--TBlue);
+}
+
+.best-route-button:focus-visible {
+  outline: 2px solid var(--TBlue);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.main-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; min-width: 0; }
+.main-tabs button { min-width: 0; max-width: 100%; padding: 8px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; color: var(--TWhite); background: var(--TDarkGray); cursor: pointer; }
+.main-tabs button.is-active { color: var(--TBlue); border-color: var(--TBlue); }
+.app-content { min-height: 0; flex: 1 1 auto; display: flex; min-width: 0; overflow: hidden; }
+.app-content .app-visualizer { width: 100%; }
+
+@media (max-width: 1400px) {
+  .app-layout {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(0, 3fr)
+      minmax(0, 1.5fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .app-layout {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: 100vh auto;
+    grid-template-rows: 100dvh auto;
+    grid-template-areas:
+      "controls visual"
+      "history history";
+    overflow: visible;
+    align-items: stretch;
+    align-content: start;
+  }
+
+  .control-panel {
+    grid-area: controls;
+    width: 100%;
+    min-height: 0;
+    min-width: 0;
+    height: 100%;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .app-main {
+    grid-area: visual;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    padding: 20px clamp(18px, 2vw, 22px);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .app-content { width: 100%; min-height: 0; flex: 1 1 0; overflow: hidden; }
+  .app-visualizer { width: 100%; min-height: 0; flex: 1 1 auto; }
+
+  .algorithm-history {
+    grid-area: history;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    height: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .control-panel {
+    order: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .app-main {
+    order: 2;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 20px clamp(16px, 3vw, 24px);
+    overflow: visible;
+  }
+
+  .app-content {
+    width: 100%;
+    height: min(640px, max(280px, min(75vw, 70vh)));
+    min-height: 280px;
+    flex: 0 0 auto;
+    overflow: hidden;
+  }
+
+  .app-visualizer { width: 100%; min-height: 0; flex: 1 1 auto; }
+
+  .algorithm-history {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-stats__values { gap: 8px 14px; }
+}
+
+@media (max-width: 420px) {
+  .app-main {
+    padding: 16px;
+  }
+}

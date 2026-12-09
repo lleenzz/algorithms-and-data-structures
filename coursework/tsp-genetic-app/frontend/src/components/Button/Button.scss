@@ -1,0 +1,45 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 32px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-width: 0;
+  height: 40px;
+
+  &__icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px; }
+  &__icon svg { display: block; width: 16px; height: 16px; }
+
+  &:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  &.btn-blue {
+    background-color: var(--TBlue);
+    color: var(--TWhite);
+
+    &:hover {
+      box-shadow: 0 0 0 2px var(--TBlue);
+    }
+  }
+
+  &.btn-outline {
+    background-color: transparent;
+    color: var(--TWhite);
+    border: 1px solid var(--TWhite);
+
+    &:hover {
+      box-shadow: 0 0 0 2px var(--TWhite);
+    }
+  }
+
+  @media (max-width: 600px) {
+    height: 36px;
+  }
+}
